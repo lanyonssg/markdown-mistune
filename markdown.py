@@ -1,5 +1,7 @@
 """Converts Markdown files to HTML with mistune (see vendor/README.md)."""
-import re
+from html import unescape
+
+from lanyon.builtin.text_case import kebab_case
 
 from .vendor.mistune import create_markdown
 from .vendor.mistune.core import BlockState
@@ -24,8 +26,8 @@ def _add_heading_ids(md, state):
         # Render the heading first: "[Setup](/x)" should become "setup".
         links = {"ref_links": state.env.get("ref_links", {})}
         text = striptags(md.renderer(md.inline(token["text"], links), BlockState()))
-        text = re.sub(r"&#?\w+;", "", text).lower()
-        base = re.sub(r"\s+", "-", re.sub(r"[^\w\s-]", "", text).strip()) or "section"
+        # The same rule as the heading-ids plugin, so that adding it changes nothing.
+        base = kebab_case(unescape(text)) or "section"
         slug, n = base, 0
         while slug in used:
             n += 1

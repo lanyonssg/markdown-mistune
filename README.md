@@ -14,9 +14,13 @@ plugins:
 after it.
 
 It supports CommonMark, plus tables, strikethrough, footnotes, task lists and
-definition lists. Headings get an `id` made from their text, so `## Getting
-started` can be linked to as `#getting-started`. HTML in a Markdown file is
-kept as it is.
+definition lists. HTML in a Markdown file is kept as it is.
+
+Headings get an `id` made from their text in kebab case, so `## What's new in
+1.2?` can be linked to as `#whats-new-in-1-2`. If a page repeats a heading, the
+second one ends in `-1`. The
+[heading-ids](https://github.com/lanyonssg/heading-ids) plugin uses the same
+rule for headings written in HTML and in layouts.
 
 Kramdown's `{: .class }` attributes, which Jekyll supports, don't work.
 
