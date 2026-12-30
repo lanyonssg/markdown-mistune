@@ -8,9 +8,25 @@ from .vendor.mistune.core import BlockState
 from .vendor.mistune.util import striptags
 
 
+SETTINGS = "markdown-mistune"  # in _config.yml
+
+
 def register(lanyon):
+    options = {}
+    # Lanyon 0.0.5 and older have no lanyon.site, and convert every Markdown file.
+    if hasattr(lanyon, "site") and not _requires_front_matter(lanyon.site):
+        options["needs_front_matter"] = False
     for extension in (".md", ".markdown"):
-        lanyon.file_type(extension, to_html, output=".html")
+        lanyon.file_type(extension, to_html, output=".html", **options)
+
+
+def _requires_front_matter(site):
+    settings = site.get(SETTINGS) or {}
+    value = settings.get("require_front_matter", True) if isinstance(settings, dict) else None
+    if not isinstance(value, bool):
+        print(f"WARNING: {SETTINGS} in _config.yml must be like `require_front_matter: false`, ignoring it")
+        return True
+    return value
 
 
 def to_html(content, page, site):
