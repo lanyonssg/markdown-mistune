@@ -9,8 +9,8 @@ plugins:
   - https://github.com/lanyonssg/markdown-mistune.git
 ```
 
-`about.md` is written as `about.html`, and `docs/index.md` is served at
-`/docs/`. Liquid runs before the conversion, and the page's layout is applied
+`about.md` is served at `/about/`, and `docs/index.md` at `/docs/`. Lanyon's
+`prettify_extensions` setting can change that to `/about.html`. Liquid runs before the conversion, and the page's layout is applied
 after it.
 
 It supports CommonMark, plus tables, strikethrough, footnotes, task lists and
